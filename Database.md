@@ -1,0 +1,115 @@
+# Database
+
+This file concerns the structure of our database for the MAW11 project.  
+You'll find the logical model of the database, as well as information to help you better understand the structure.
+
+## Logical Data Model
+
+```mermaid
+---
+title: MAW11-JDN
+---
+classDiagram
+	note "Project: MAW11 \n Title: JDN_MAW11-MLD \n Authors: DIEPERINK David, SCHNEIDER Julien, CHAUVEAU Nathan \n Version: 1.0 \n"
+
+class exercises {
+    pk(id_exercises)
+    id_exercises Int
+    title Text
+    fk(id_status)
+    id_status Int
+}
+
+class fields {
+    pk(id_fields)
+    id_fields Int
+    label Text
+    fk(id_exercises, id_fields_type)
+    id_exercises Int
+    id_fields_type Int
+}
+
+class fields_type {
+    pk(id_fields_type)
+    id_fields_type Int
+    name Text
+}
+
+class status {
+    pk(id_status)
+    id_status Int
+    name Text
+}
+
+status --|> exercises
+
+exercises --|> fields
+fields_type --|> fields
+```
+
+### List of available field types : 
+* single_line : Only one line of text
+* single_line_list : Textarea 
+* multi_line : Textarea
+
+### List of available exercise statuses :
+* edit : In edit mode, the user can add fields to the exercise
+* answering : In answering mode, the user can only answer the exercise.
+* closed : In closed mode, the user can only see the answers to an exercise result.
+
+## SQL Scripts
+
+### 1. Creation of database
+```sql
+DROP TABLE IF EXISTS exercises;
+DROP TABLE IF EXISTS fields;
+DROP TABLE IF EXISTS fields_type;
+DROP TABLE IF EXISTS status;
+
+CREATE TABLE fields_type (
+    id_fields_type INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE status (
+    id_status INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE exercises (
+    id_exercises INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    id_status INTEGER,
+    FOREIGN KEY (id_status) REFERENCES status(id_status)
+);
+
+CREATE TABLE fields (
+    id_fields INTEGER PRIMARY KEY AUTOINCREMENT,
+    label TEXT NOT NULL,
+    id_exercises INTEGER,
+    id_fields_type INTEGER,
+    FOREIGN KEY (id_exercises) REFERENCES exercises(id_exercises),
+    FOREIGN KEY (id_fields_type) REFERENCES fields_type(id_fields_type)
+);
+```
+
+### 2. Insert fake data
+```sql
+INSERT INTO fields_type (name) VALUES ('single_line');
+INSERT INTO fields_type (name) VALUES ('single_line_list');
+INSERT INTO fields_type (name) VALUES ('multi_line');
+
+INSERT INTO status (name) VALUES ('edit');
+INSERT INTO status (name) VALUES ('answering');
+INSERT INTO status (name) VALUES ('closed');
+
+INSERT INTO exercises (title, id_status) VALUES ('Exercise with Status 1', 1);
+INSERT INTO exercises (title, id_status) VALUES ('Exercise with Status 2', 2);
+INSERT INTO exercises (title, id_status) VALUES ('Exercise with Status 3', 3);
+
+INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked to exercise 1 with type 1', 1, 1);
+INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked to exercise 1 with type 2', 1, 2);
+INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked to exercise 1 with type 3', 1, 3);
+INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked to exercise 2 with type 2', 2, 2);
+INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked to exercise 3 with type 1', 3, 1);
+```
