@@ -16,8 +16,7 @@ class exercises {
     pk(id_exercises)
     id_exercises Int
     title Text
-    fk(id_fields, id_status)
-    id_fields Int
+    fk(id_status)
     id_status Int
 }
 
@@ -25,7 +24,8 @@ class fields {
     pk(id_fields)
     id_fields Int
     label Text
-    fk(id_fields_type)
+    fk(id_exercises, id_fields_type)
+    id_exercises Int
     id_fields_type Int
 }
 
@@ -43,7 +43,7 @@ class status {
 
 status --|> exercises
 
-fields --|> exercises
+exercises --|> fields
 fields_type --|> fields
 ```
 
