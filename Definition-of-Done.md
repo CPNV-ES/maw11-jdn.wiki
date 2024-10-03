@@ -8,6 +8,8 @@
 -   Project respects the technical constraint : No JavaScript.
 -   Use of object-oriented programming is mandatory
 -   Using a desgin pattern like MVC is recommended
+-   The CSS style must match the [Looper](https://maw-looper.mycpnv.ch/) site template.
+-   The CSS common to all pages is contained in the same file, while the style specific to each page is contained in a different .css file.
 
 ## 2. Features
 
@@ -33,6 +35,10 @@
 -   [ ] Stats for an exercise: show the recap (all takes, all fields)
 -   [ ] Stats for an exercise: show the answers of all fields of one take
 -   [ ] Stats for an exercise: show the answers on one field of all takes
+
+### Style CSS
+
+-   [ ] The application logo must be able to redirect the user to the homepage at any time.
 
 ## 3. Modularity and Architecture
 
