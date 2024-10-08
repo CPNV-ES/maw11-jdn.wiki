@@ -49,6 +49,7 @@
 
 -   All critical features are tested and if possible, using automatic tests.
 -   The tests verify data consistency and the proper functioning of the feature.
+-   Unit tests will be carried out on controllers and models, as well as on newly added functions.
 
 ## 5. Documentation
 
