@@ -102,8 +102,8 @@ CREATE TABLE anwseredExercises (
 CREATE TABLE answers (
     id_answers INTEGER PRIMARY KEY AUTOINCREMENT,
     value TEXT,
-    id_fields NOT NULL,
-    id_answeredexercises NOT NULL,
+    id_fields INTEGER,
+    id_answeredexercises INTEGER,
     FOREIGN KEY (id_fields) REFERENCES fields(id_fields),
     FOREIGN KEY (id_answeredexercises) REFERENCES answeredexercises( id_answeredexercises)
 )
