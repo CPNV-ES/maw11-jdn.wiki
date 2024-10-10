@@ -91,6 +91,23 @@ CREATE TABLE fields (
     FOREIGN KEY (id_exercises) REFERENCES exercises(id_exercises),
     FOREIGN KEY (id_fields_type) REFERENCES fields_type(id_fields_type)
 );
+
+CREATE TABLE anwseredExercises (
+    id_anwseredExercises INTEGER PRIMARY KEY AUTOINCREMENT,
+    date DATETIME NOT NULL,
+    id_exercises INTEGER,
+    FOREIGN KEY (id_exercises) REFERENCES exercises(id_exercises) 
+);
+
+CREATE TABLE answers (
+    id_answers INTEGER PRIMARY KEY AUTOINCREMENT,
+    value TEXT,
+    id_fields NOT NULL,
+    id_answeredexercises NOT NULL,
+    FOREIGN KEY (id_fields) REFERENCES fields(id_fields),
+    FOREIGN KEY (id_answeredexercises) REFERENCES answeredexercises( id_answeredexercises)
+)
+
 ```
 
 ### 2. Insert fake data
@@ -113,3 +130,9 @@ INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked 
 INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked to exercise 2 with type 2', 2, 2);
 INSERT INTO fields (label, id_exercises, id_fields_type) VALUES ('Fields linked to exercise 3 with type 1', 3, 1);
 ```
+
+## Note conception :
+Add 2 tables :
+- anwseredExercises : This table will have every answer of a specific exercise
+- answers : This table will show an answer to a particular question 
+
