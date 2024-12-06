@@ -7,10 +7,10 @@ You'll find conceptual model and the logical model of the database, as well as i
 
 ```mermaid
 ---
-title: MAW11-JDN
+title: MAW11-JDN-MCD
 ---
 classDiagram
-	note "Project: MAW11 \n Title: JDN_MAW11-MCD \n Authors: DIEPERINK David, SCHNEIDER Julien, CHAUVEAU Nathan \n Version: 1.5 \n"
+    note "Project: MAW11 \n Title: JDN_MAW11-MCD \n Authors: DIEPERINK David, SCHNEIDER Julien, CHAUVEAU Nathan \n Version: 1.5 \n"
 
     class TypeDeChamp["Type de champ"] {
         numéro du type de champ$
@@ -55,7 +55,7 @@ classDiagram
 
 ```mermaid
 ---
-title: MAW11-JDN
+title: MAW11-JDN-MLD
 ---
 classDiagram
 	note "Project: MAW11 \n Title: JDN_MAW11-MLD \n Authors: DIEPERINK David, SCHNEIDER Julien, CHAUVEAU Nathan \n Version: 1.5 \n"
@@ -98,7 +98,7 @@ class answers {
     id_fulfillments Int
 }
 
-class fullfilments {
+class fulfillments {
     pk(id_fulfillments)
     id_fulfillments Int
     created_at Date
@@ -114,19 +114,72 @@ fields_type --|> fields
 
 fields --|> answers
 
-fullfilments --|> answers
-fullfilments --|> exercises
+fulfillments --|> answers
+fulfillments --|> exercises
 ```
 
-### List of available field types : 
-* single_line : Only one line of text
-* single_line_list : Textarea 
-* multi_line : Textarea
+## Entity Relational Diagram
+
+```mermaid
+---
+title: MAW11-JDN-ERD
+---
+erDiagram
+    fields_type {
+        INTEGER id_fields_type PK
+        TEXT name
+    }
+
+    status {
+        INTEGER id_status PK
+        TEXT name
+    }
+
+    exercises {
+        INTEGER id_exercises PK
+        TEXT title
+        INTEGER id_status FK
+    }
+    exercises ||--o{ status : "has"
+
+    fields {
+        INTEGER id_fields PK
+        TEXT label
+        INTEGER id_exercises FK
+        INTEGER id_fields_type FK
+    }
+    fields ||--o{ exercises : "contains"
+    fields ||--o{ fields_type : "has"
+
+    answers {
+        INTEGER id_answers PK
+        TEXT value
+        INTEGER id_fields FK
+        INTEGER id_fulfillments FK
+    }
+    answers ||--o{ fields : "relates to"
+    answers ||--o{ fulfillments : "relates to"
+
+    fulfillments {
+        INTEGER id_fulfillments PK
+        DATE created_at
+        DATE updated_at
+        INTEGER id_exercises FK
+    }
+    fulfillments ||--o{ exercises : "fulfills"
+```
+
+### List of available field types :
+
+- single_line : Only one line of text
+- single_line_list : Textarea
+- multi_line : Textarea
 
 ### List of available exercise statuses :
-* edit : In edit mode, the user can add fields to the exercise
-* answering : In answering mode, the user can only answer the exercise.
-* closed : In closed mode, the user can only see the answers to an exercise result.
+
+- edit : In edit mode, the user can add fields to the exercise
+- answering : In answering mode, the user can only answer the exercise.
+- closed : In closed mode, the user can only see the answers to an exercise result.
 
 ## SQL Scripts
 
@@ -231,5 +284,5 @@ INSERT INTO fulfillments (id_exercises, created_at) VALUES (3,"2024-08-22 07:35:
 ```
 
 ## Note conception :
-- answers table : This table will store every answer related to a fields of an exercise
 
+- answers table : This table will store every answer related to a fields of an exercise
