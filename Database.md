@@ -1,7 +1,55 @@
 # Database
 
 This file concerns the structure of our database for the MAW11 project.  
-You'll find the logical model of the database, as well as information to help you better understand the structure.
+You'll find conceptual model and the logical model of the database, as well as information to help you better understand the structure.
+
+## Conceptual Data Model
+
+```mermaid
+---
+title: MAW11-JDN
+---
+classDiagram
+	note "Project: MAW11 \n Title: JDN_MAW11-MCD \n Authors: DIEPERINK David, SCHNEIDER Julien, CHAUVEAU Nathan \n Version: 1.5 \n"
+
+    class TypeDeChamp["Type de champ"] {
+        numéro du type de champ$
+        nom
+    }
+
+    class Statut {
+        numéro du statut$
+        nom
+    }
+
+    class Exercice {
+        numéro de l'exercice$
+        titre
+    }
+
+    class Champ {
+        numéro du champ$
+        label
+    }
+
+    class Reponse {
+        numéro de réponse$
+        valeur
+    }
+
+    class Realisation {
+        numéro de réalisation$
+        date de création
+        date de modification
+    }
+
+    TypeDeChamp "0-N" -- "1-1" Champ : définit
+    Statut "0-N" -- "1-1" Exercice : caractérise
+    Exercice "0-N" -- "1-1" Champ : contient
+    Exercice "0-N" -- "1-1" Realisation : possède
+    Champ "0-N" -- "1-1" Reponse : assigner
+    Realisation "1-N" -- "1-1" Reponse : inclut
+```
 
 ## Logical Data Model
 
@@ -10,7 +58,7 @@ You'll find the logical model of the database, as well as information to help yo
 title: MAW11-JDN
 ---
 classDiagram
-	note "Project: MAW11 \n Title: JDN_MAW11-MLD \n Authors: DIEPERINK David, SCHNEIDER Julien, CHAUVEAU Nathan \n Version: 1.0 \n"
+	note "Project: MAW11 \n Title: JDN_MAW11-MLD \n Authors: DIEPERINK David, SCHNEIDER Julien, CHAUVEAU Nathan \n Version: 1.5 \n"
 
 class exercises {
     pk(id_exercises)
